@@ -1,0 +1,18 @@
+# 의존성·빌드 결과물
+node_modules/
+ios/node_modules/
+ios/ios/
+ios/android/
+ios/package-lock.json
+package-lock.json
+Pods/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+# 작업 중 임시 파일
+*.pre-*.html
+index.pre-*.html
+*.log
+__pycache__/

@@ -592,7 +592,7 @@ function describe(s){
   const wk=o.weeks.length===4?t('매주'):t('{0} 주',o.weeks.map(w=>t('@w'+w)).join(t('@sep')));
   return o.step?t('분기마다 첫 달(1·4·7·10월) {0} {1}요일 {2}',wk,DN[s.days[0]],tm):t('매월 {0} {1}요일 {2}',wk,DN[s.days[0]],tm);
 }
-const APP_VER='v1.0.1 · 12/11 14:38';
+const APP_VER='v1.0.2 · 12/11 16:30';
 const cycEq=(a,b)=>!!(a&&b&&a.k===b.k&&JSON.stringify(a.times)===JSON.stringify(b.times)&&JSON.stringify(a.days)===JSON.stringify(b.days));
 function migrate(o){
   o.cycles=o.cycles||{};
@@ -1403,7 +1403,7 @@ setInterval(tick,20000);
 </script>
 </script>
 <script>
-(function(){var V="1796967490";try{
+(function(){var V="1796974215";try{
   fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
     if(j&&j.v&&j.v!==V&&!sessionStorage.getItem('goalremind.rl'+j.v)){sessionStorage.setItem('goalremind.rl'+j.v,'1');location.replace(location.pathname+'?v='+j.v)}
   }).catch(function(){})}catch(e){}})();
