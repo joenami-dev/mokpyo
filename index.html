@@ -1292,6 +1292,12 @@ tick();
 setInterval(tick,20000);
 </script>
 </script>
+<script>
+(function(){var V="1796957029";try{
+  fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.v&&j.v!==V&&!sessionStorage.getItem('goalremind.rl'+j.v)){sessionStorage.setItem('goalremind.rl'+j.v,'1');location.replace(location.pathname+'?v='+j.v)}
+  }).catch(function(){})}catch(e){}})();
+</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <style>
 #ih{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none;animation:ihin .35s ease-out}
