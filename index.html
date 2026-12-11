@@ -1317,16 +1317,16 @@ setInterval(tick,20000);
     if(localStorage.getItem('goalremind.ih')==='1')return;
     var other=/CriOS|FxiOS|EdgiOS|NAVER|DaumApps|KAKAOTALK|Line\/|Instagram|FBAN|FBAV/i.test(ua);
     var L={
-      ko:{t:'홈 화면에 추가해서 앱처럼 쓰세요',s:['아래 가운데 <b>공유 버튼</b>(□ 위로 ↑)을 누르세요','메뉴를 올려 <b>홈 화면에 추가</b>를 누르세요','오른쪽 위 <b>추가</b>를 누르세요'],o:'Safari에서 열어야 홈 화면에 추가할 수 있어요. 이 주소를 복사해 Safari에 붙여 넣어 주세요.',c:'닫기',n:'다시 보지 않기',u:'주소 복사',d:'복사했어요'},
-      en:{t:'Add to Home Screen to use it like an app',s:['Tap the <b>Share button</b> (square with ↑) at the bottom','Scroll and tap <b>Add to Home Screen</b>','Tap <b>Add</b> at the top right'],o:'Open this page in Safari to add it to your Home Screen. Copy the address and paste it into Safari.',c:'Close',n:'Don\'t show again',u:'Copy address',d:'Copied'},
-      ja:{t:'ホーム画面に追加してアプリのように使おう',s:['下の<b>共有ボタン</b>（□に↑）をタップ','メニューを上へ送り<b>ホーム画面に追加</b>をタップ','右上の<b>追加</b>をタップ'],o:'ホーム画面への追加はSafariで開く必要があります。アドレスをコピーしてSafariに貼り付けてください。',c:'閉じる',n:'今後表示しない',u:'アドレスをコピー',d:'コピーしました'},
-      zh:{t:'添加到主屏幕，像App一样使用',s:['点按底部的<b>分享按钮</b>（方框加↑）','向上滑动并点按<b>添加到主屏幕</b>','点按右上角的<b>添加</b>'],o:'请在 Safari 中打开才能添加到主屏幕。复制地址后粘贴到 Safari。',c:'关闭',n:'不再显示',u:'复制地址',d:'已复制'}};
+      ko:{t:'홈 화면에 추가해서 앱처럼 쓰세요',s:['아래 가운데 <b>공유 버튼</b>(□ 위로 ↑)을 누르세요','메뉴를 올려 <b>홈 화면에 추가</b>를 누르세요','오른쪽 위 <b>추가</b>를 누르세요'],o:['오른쪽 아래의 <b>내보내기 버튼</b>(□ 위로 ↑ 또는 ⋯)을 누르세요','<b>Safari로 열기</b>를 누르세요'],f:'버튼이 안 보이면 주소를 복사해 Safari에 붙여 넣으세요.',c:'닫기',n:'다시 보지 않기',u:'주소 복사',d:'복사했어요'},
+      en:{t:'Add to Home Screen to use it like an app',s:['Tap the <b>Share button</b> (square with ↑) at the bottom','Scroll and tap <b>Add to Home Screen</b>','Tap <b>Add</b> at the top right'],o:['Tap the <b>Share button</b> (square with ↑, or ⋯) at the bottom right','Tap <b>Open in Safari</b>'],f:'If you can\'t find it, copy the address and paste it into Safari.',c:'Close',n:'Don\'t show again',u:'Copy address',d:'Copied'},
+      ja:{t:'ホーム画面に追加してアプリのように使おう',s:['下の<b>共有ボタン</b>（□に↑）をタップ','メニューを上へ送り<b>ホーム画面に追加</b>をタップ','右上の<b>追加</b>をタップ'],o:['右下の<b>共有ボタン</b>（□に↑、または⋯）をタップ','<b>Safariで開く</b>をタップ'],f:'見つからない場合は、アドレスをコピーしてSafariに貼り付けてください。',c:'閉じる',n:'今後表示しない',u:'アドレスをコピー',d:'コピーしました'},
+      zh:{t:'添加到主屏幕，像App一样使用',s:['点按底部的<b>分享按钮</b>（方框加↑）','向上滑动并点按<b>添加到主屏幕</b>','点按右上角的<b>添加</b>'],o:['点按右下角的<b>分享按钮</b>（方框加↑，或⋯）','点按<b>在 Safari 中打开</b>'],f:'找不到时，请复制地址并粘贴到 Safari。',c:'关闭',n:'不再显示',u:'复制地址',d:'已复制'}};
     var lg='ko';try{var s=JSON.parse(localStorage.getItem('goalremind.v1')||'null');lg=(s&&s.lang)||((navigator.language||'ko').slice(0,2))}catch(e){}
     if(!L[lg])lg='ko';var T=L[lg];
     function show(){
       var d=document.createElement('div');d.id='ih';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.t);
       var h='<div class="c"><h2>'+T.t+'</h2>';
-      if(other)h+='<p>'+T.o+'</p><div class="r"><button class="p" id="ihu">'+T.u+'</button><button id="ihc">'+T.c+'</button></div>';
+      if(other)h+='<ol>'+T.o.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><p style="font-size:14px;margin-bottom:8px">'+T.f+'</p><div class="ar" aria-hidden="true">▼</div><div class="r"><button id="ihu">'+T.u+'</button><button class="p" id="ihc">'+T.c+'</button></div>';
       else h+='<ol>'+T.s.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><div class="ar" aria-hidden="true">▼</div><div class="r"><button id="ihn">'+T.n+'</button><button class="p" id="ihc">'+T.c+'</button></div>';
       d.innerHTML=h+'</div>';document.body.appendChild(d);
       function rm(){d.remove()}
