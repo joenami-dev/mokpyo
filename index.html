@@ -1297,7 +1297,7 @@ setInterval(tick,20000);
 #ih{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none;animation:ihin .35s ease-out}
 #ih .c{pointer-events:auto;width:100%;max-width:406px;background:var(--surface,#FFFDF7);color:var(--ink,#1d2420);border:1.5px solid var(--accent,#2E6B4F);border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:16px 16px 12px;font-family:var(--sans,sans-serif)}
 #ih h2{margin:0 0 6px;font-size:18px;font-weight:800;font-family:var(--serif,serif)}
-#ih ol{margin:0 0 10px;padding-left:22px;font-size:16px;line-height:1.55}
+#ih .sc{max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch}#ih h3{margin:8px 0 4px;font-size:15px;color:var(--accentText,#2E6B4F)}#ih .f{font-size:14px;color:var(--ink2,#555);margin:0 0 6px}#ih ol{margin:0 0 10px;padding-left:22px;font-size:16px;line-height:1.55}
 #ih li b{color:var(--accentText,#2E6B4F)}
 #ih p{margin:0 0 10px;font-size:16px;line-height:1.5}
 #ih .r{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1317,17 +1317,31 @@ setInterval(tick,20000);
     if(localStorage.getItem('goalremind.ih')==='1')return;
     var other=/CriOS|FxiOS|EdgiOS|NAVER|DaumApps|KAKAOTALK|Line\/|Instagram|FBAN|FBAV/i.test(ua);
     var L={
-      ko:{t:'홈 화면에 추가해서 앱처럼 쓰세요',s:['아래 가운데 <b>공유 버튼</b>(□ 위로 ↑)을 누르세요','메뉴를 올려 <b>홈 화면에 추가</b>를 누르세요','오른쪽 위 <b>추가</b>를 누르세요'],o:['오른쪽 아래의 <b>내보내기 버튼</b>(□ 위로 ↑ 또는 ⋯)을 누르세요','<b>Safari로 열기</b>를 누르세요'],f:'버튼이 안 보이면 주소를 복사해 Safari에 붙여 넣으세요.',c:'닫기',n:'다시 보지 않기',u:'주소 복사',d:'복사했어요'},
-      en:{t:'Add to Home Screen to use it like an app',s:['Tap the <b>Share button</b> (square with ↑) at the bottom','Scroll and tap <b>Add to Home Screen</b>','Tap <b>Add</b> at the top right'],o:['Tap the <b>Share button</b> (square with ↑, or ⋯) at the bottom right','Tap <b>Open in Safari</b>'],f:'If you can\'t find it, copy the address and paste it into Safari.',c:'Close',n:'Don\'t show again',u:'Copy address',d:'Copied'},
-      ja:{t:'ホーム画面に追加してアプリのように使おう',s:['下の<b>共有ボタン</b>（□に↑）をタップ','メニューを上へ送り<b>ホーム画面に追加</b>をタップ','右上の<b>追加</b>をタップ'],o:['右下の<b>共有ボタン</b>（□に↑、または⋯）をタップ','<b>Safariで開く</b>をタップ'],f:'見つからない場合は、アドレスをコピーしてSafariに貼り付けてください。',c:'閉じる',n:'今後表示しない',u:'アドレスをコピー',d:'コピーしました'},
-      zh:{t:'添加到主屏幕，像App一样使用',s:['点按底部的<b>分享按钮</b>（方框加↑）','向上滑动并点按<b>添加到主屏幕</b>','点按右上角的<b>添加</b>'],o:['点按右下角的<b>分享按钮</b>（方框加↑，或⋯）','点按<b>在 Safari 中打开</b>'],f:'找不到时，请复制地址并粘贴到 Safari。',c:'关闭',n:'不再显示',u:'复制地址',d:'已复制'}};
+      ko:{t:'홈 화면에 추가해서 앱처럼 쓰세요',g1:'1단계 · Safari로 열기',g2:'홈 화면에 추가하기',
+        o:['오른쪽 아래의 <b>내보내기 버튼</b>(네모 위로 화살표 ↑ 또는 ⋯)을 누르세요','목록에서 <b>Safari로 열기</b>를 누르세요. Safari가 열리면 이 안내가 다시 나와요'],
+        s:['화면 맨 아래 가운데의 <b>공유 버튼</b>(네모 위로 화살표 ↑)을 누르세요. 안 보이면 오른쪽 아래 <b>⋯</b>를 누르고 <b>공유</b>를 고르세요','열린 메뉴를 <b>위로 밀어 올려</b> 목록에서 <b>홈 화면에 추가</b>(＋ 네모 아이콘)를 누르세요','이름이 <b>목표 상기</b>인지 확인하고 오른쪽 위 <b>추가</b>를 누르세요','홈 화면에 생긴 <b>초록 과녁 아이콘</b>을 눌러 실행하세요. 앞으로는 이 아이콘으로만 여세요'],
+        f:'내보내기 버튼이 안 보이면 주소를 복사해 Safari에 붙여 넣으세요.',c:'닫기',n:'다시 보지 않기',u:'주소 복사',d:'복사했어요'},
+      en:{t:'Add to Home Screen to use it like an app',g1:'Step 1 · Open in Safari',g2:'Add to Home Screen',
+        o:['Tap the <b>Share button</b> (square with ↑, or ⋯) at the bottom right','Tap <b>Open in Safari</b>. This guide appears again once Safari opens'],
+        s:['Tap the <b>Share button</b> (square with ↑) at the bottom center. If you can\'t see it, tap <b>⋯</b> at the bottom right and choose <b>Share</b>','Swipe the menu <b>up</b> and tap <b>Add to Home Screen</b> (square with +)','Check the name is <b>목표 상기</b> and tap <b>Add</b> at the top right','Tap the new <b>green target icon</b> on your Home Screen to launch. Always open the app from this icon'],
+        f:'If you can\'t find the button, copy the address and paste it into Safari.',c:'Close',n:'Don\'t show again',u:'Copy address',d:'Copied'},
+      ja:{t:'ホーム画面に追加してアプリのように使おう',g1:'ステップ1 · Safariで開く',g2:'ホーム画面に追加する',
+        o:['右下の<b>共有ボタン</b>（□に↑、または⋯）をタップ','<b>Safariで開く</b>をタップ。Safariが開くとこの案内が再び表示されます'],
+        s:['画面下中央の<b>共有ボタン</b>（□に↑）をタップ。見当たらない場合は右下の<b>⋯</b>から<b>共有</b>を選択','メニューを<b>上にスワイプ</b>して<b>ホーム画面に追加</b>（＋の四角）をタップ','名前が<b>목표 상기</b>であることを確認し、右上の<b>追加</b>をタップ','ホーム画面にできた<b>緑の的アイコン</b>をタップして起動。今後はこのアイコンから開いてください'],
+        f:'見つからない場合は、アドレスをコピーしてSafariに貼り付けてください。',c:'閉じる',n:'今後表示しない',u:'アドレスをコピー',d:'コピーしました'},
+      zh:{t:'添加到主屏幕，像App一样使用',g1:'第1步 · 用 Safari 打开',g2:'添加到主屏幕',
+        o:['点按右下角的<b>分享按钮</b>（方框加↑，或⋯）','点按<b>在 Safari 中打开</b>。Safari 打开后会再次显示本指南'],
+        s:['点按屏幕底部中间的<b>分享按钮</b>（方框加↑）。看不到时，点按右下角<b>⋯</b>并选择<b>分享</b>','将菜单<b>向上滑动</b>，点按<b>添加到主屏幕</b>（带＋的方框）','确认名称为<b>목표 상기</b>，点按右上角<b>添加</b>','点按主屏幕上新出现的<b>绿色靶心图标</b>启动。以后请始终从该图标打开'],
+        f:'找不到时，请复制地址并粘贴到 Safari。',c:'关闭',n:'不再显示',u:'复制地址',d:'已复制'}};
     var lg='ko';try{var s=JSON.parse(localStorage.getItem('goalremind.v1')||'null');lg=(s&&s.lang)||((navigator.language||'ko').slice(0,2))}catch(e){}
     if(!L[lg])lg='ko';var T=L[lg];
     function show(){
       var d=document.createElement('div');d.id='ih';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.t);
-      var h='<div class="c"><h2>'+T.t+'</h2>';
-      if(other)h+='<ol>'+T.o.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><p style="font-size:14px;margin-bottom:8px">'+T.f+'</p><div class="ar" aria-hidden="true">▼</div><div class="r"><button id="ihu">'+T.u+'</button><button class="p" id="ihc">'+T.c+'</button></div>';
-      else h+='<ol>'+T.s.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><div class="ar" aria-hidden="true">▼</div><div class="r"><button id="ihn">'+T.n+'</button><button class="p" id="ihc">'+T.c+'</button></div>';
+      function ol(a,st){return'<ol start="'+st+'">'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>'}
+      var h='<div class="c"><h2>'+T.t+'</h2><div class="sc">';
+      if(other)h+='<h3>'+T.g1+'</h3>'+ol(T.o,1)+'<p class="f">'+T.f+'</p><h3>'+T.g2+'</h3>'+ol(T.s,3);
+      else h+=ol(T.s,1);
+      h+='</div><div class="ar" aria-hidden="true">▼</div><div class="r">'+(other?'<button id="ihu">'+T.u+'</button>':'<button id="ihn">'+T.n+'</button>')+'<button class="p" id="ihc">'+T.c+'</button></div>';
       d.innerHTML=h+'</div>';document.body.appendChild(d);
       function rm(){d.remove()}
       document.getElementById('ihc').onclick=rm;
