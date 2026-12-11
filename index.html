@@ -1293,5 +1293,51 @@ setInterval(tick,20000);
 </script>
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<style>
+#ih{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none;animation:ihin .35s ease-out}
+#ih .c{pointer-events:auto;width:100%;max-width:406px;background:var(--surface,#FFFDF7);color:var(--ink,#1d2420);border:1.5px solid var(--accent,#2E6B4F);border-radius:20px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:16px 16px 12px;font-family:var(--sans,sans-serif)}
+#ih h2{margin:0 0 6px;font-size:18px;font-weight:800;font-family:var(--serif,serif)}
+#ih ol{margin:0 0 10px;padding-left:22px;font-size:16px;line-height:1.55}
+#ih li b{color:var(--accentText,#2E6B4F)}
+#ih p{margin:0 0 10px;font-size:16px;line-height:1.5}
+#ih .r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ih button{min-height:44px;min-width:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line,#ccc);background:var(--surface2,#eee);color:inherit;font:inherit;font-size:15px;font-weight:700}
+#ih button.p{background:var(--accent,#2E6B4F);color:var(--onAccent,#fff);border-color:var(--accent,#2E6B4F)}
+#ih .ar{text-align:center;font-size:26px;line-height:1;color:var(--accent,#2E6B4F);animation:ihb 1s ease-in-out infinite}
+@keyframes ihin{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ihb{50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#ih,#ih .ar{animation:none}}
+</style>
+<script>
+(function(){
+  try{
+    var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(!ios)return;
+    if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))return;
+    if(localStorage.getItem('goalremind.ih')==='1')return;
+    var other=/CriOS|FxiOS|EdgiOS|NAVER|DaumApps|KAKAOTALK|Line\/|Instagram|FBAN|FBAV/i.test(ua);
+    var L={
+      ko:{t:'홈 화면에 추가해서 앱처럼 쓰세요',s:['아래 가운데 <b>공유 버튼</b>(□ 위로 ↑)을 누르세요','메뉴를 올려 <b>홈 화면에 추가</b>를 누르세요','오른쪽 위 <b>추가</b>를 누르세요'],o:'Safari에서 열어야 홈 화면에 추가할 수 있어요. 이 주소를 복사해 Safari에 붙여 넣어 주세요.',c:'닫기',n:'다시 보지 않기',u:'주소 복사',d:'복사했어요'},
+      en:{t:'Add to Home Screen to use it like an app',s:['Tap the <b>Share button</b> (square with ↑) at the bottom','Scroll and tap <b>Add to Home Screen</b>','Tap <b>Add</b> at the top right'],o:'Open this page in Safari to add it to your Home Screen. Copy the address and paste it into Safari.',c:'Close',n:'Don\'t show again',u:'Copy address',d:'Copied'},
+      ja:{t:'ホーム画面に追加してアプリのように使おう',s:['下の<b>共有ボタン</b>（□に↑）をタップ','メニューを上へ送り<b>ホーム画面に追加</b>をタップ','右上の<b>追加</b>をタップ'],o:'ホーム画面への追加はSafariで開く必要があります。アドレスをコピーしてSafariに貼り付けてください。',c:'閉じる',n:'今後表示しない',u:'アドレスをコピー',d:'コピーしました'},
+      zh:{t:'添加到主屏幕，像App一样使用',s:['点按底部的<b>分享按钮</b>（方框加↑）','向上滑动并点按<b>添加到主屏幕</b>','点按右上角的<b>添加</b>'],o:'请在 Safari 中打开才能添加到主屏幕。复制地址后粘贴到 Safari。',c:'关闭',n:'不再显示',u:'复制地址',d:'已复制'}};
+    var lg='ko';try{var s=JSON.parse(localStorage.getItem('goalremind.v1')||'null');lg=(s&&s.lang)||((navigator.language||'ko').slice(0,2))}catch(e){}
+    if(!L[lg])lg='ko';var T=L[lg];
+    function show(){
+      var d=document.createElement('div');d.id='ih';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.t);
+      var h='<div class="c"><h2>'+T.t+'</h2>';
+      if(other)h+='<p>'+T.o+'</p><div class="r"><button class="p" id="ihu">'+T.u+'</button><button id="ihc">'+T.c+'</button></div>';
+      else h+='<ol>'+T.s.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol><div class="ar" aria-hidden="true">▼</div><div class="r"><button id="ihn">'+T.n+'</button><button class="p" id="ihc">'+T.c+'</button></div>';
+      d.innerHTML=h+'</div>';document.body.appendChild(d);
+      function rm(){d.remove()}
+      document.getElementById('ihc').onclick=rm;
+      var n=document.getElementById('ihn');if(n)n.onclick=function(){try{localStorage.setItem('goalremind.ih','1')}catch(e){}rm()};
+      var u=document.getElementById('ihu');if(u)u.onclick=function(){var b=u;function ok(){b.textContent=T.d}
+        try{navigator.clipboard.writeText(location.href).then(ok,ok)}catch(e){ok()}};
+    }
+    setTimeout(show,1200);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
